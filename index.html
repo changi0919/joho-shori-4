@@ -1,14 +1,506 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <title>大阪のグルメ</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大阪グルメの魅力を紹介！</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: "Yu Gothic", "Meiryo", sans-serif;
+    background: #fffaf0;
+    color: #333;
+    line-height: 1.8;
+}
+
+header {
+    background: #c92828;
+    color: white;
+    text-align: center;
+    padding: 65px 20px;
+}
+
+header h1 {
+    font-size: 38px;
+    margin: 0;
+}
+
+header p {
+    font-size: 17px;
+}
+
+nav {
+    background: #222;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 14px 20px;
+}
+
+nav a:hover {
+    background: #c92828;
+}
+
+section {
+    max-width: 950px;
+    margin: 45px auto;
+    padding: 25px;
+    scroll-margin-top: 65px;
+}
+
+h2 {
+    color: #c92828;
+    border-bottom: 3px solid #e9b949;
+    padding-bottom: 10px;
+}
+
+h3 {
+    color: #9e2929;
+}
+
+.intro {
+    text-align: center;
+}
+
+.food {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.food-card {
+    background: white;
+    border-radius: 12px;
+    padding: 22px;
+    flex: 1 1 240px;
+    box-shadow: 0 3px 10px #ddd;
+    border-top: 5px solid #c92828;
+}
+
+.food-icon {
+    font-size: 45px;
+    text-align: center;
+}
+
+.food-card h3 {
+    text-align: center;
+}
+
+.chart {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    margin: 25px 0;
+    box-shadow: 0 3px 10px #ddd;
+}
+
+.chart-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.chart-label {
+    width: 100px;
+    font-weight: bold;
+}
+
+.bar {
+    background: #f3e0d0;
+    height: 30px;
+    flex: 1;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.bar span {
+    display: block;
+    height: 100%;
+    background: #d33a32;
+    border-radius: 20px;
+}
+
+.chart-note {
+    font-size: 13px;
+    color: #666;
+}
+
+.flow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    text-align: center;
+    margin: 25px 0;
+}
+
+.flow-item {
+    background: #fff0cf;
+    border: 2px solid #e9b949;
+    border-radius: 10px;
+    padding: 15px;
+    min-width: 140px;
+    font-weight: bold;
+}
+
+.arrow {
+    font-size: 25px;
+    color: #c92828;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    background: white;
+    margin: 20px 0;
+    font-size: 14px;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+th {
+    background: #c92828;
+    color: white;
+}
+
+tr:nth-child(even) {
+    background: #fff3e5;
+}
+
+.source a {
+    color: #b32222;
+    overflow-wrap: anywhere;
+}
+
+footer {
+    background: #222;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 50px;
+}
+
+@media(max-width:600px) {
+    header h1 {
+        font-size: 27px;
+    }
+
+    nav a {
+        padding: 10px;
+        font-size: 13px;
+    }
+
+    section {
+        padding: 15px;
+    }
+
+    .chart-row {
+        gap: 8px;
+    }
+
+    .chart-label {
+        width: 75px;
+        font-size: 13px;
+    }
+}
+</style>
 </head>
+
 <body>
-    <h1>大阪のグルメ</h1>
-    <h2>大阪のグルメについて</h2>
-    <p>大阪にある有名な店を紹介したい
-               <a href="https://kougaryu.jp/">ホーム</a>
-               <a href="https://tabelog.com/osaka/A2701/A270201/27001436/">食べログ</a>
-<a href="https://map.yahoo.co.jp/v3/place/_brvpEOAq0c">行き方</a>  
+
+<header>
+    <h1>大阪グルメの魅力を紹介！</h1>
+    <p>食いだおれの街・大阪のおいしい食文化を知ろう！</p>
+</header>
+
+<nav>
+    <a href="#home">ホーム</a>
+    <a href="#about">大阪の食文化</a>
+    <a href="#food">名物グルメ</a>
+    <a href="#chart">図表</a>
+    <a href="#source">出典・素材</a>
+</nav>
+
+<!-- ホーム -->
+<section id="home" class="intro">
+    <h2>大阪グルメへようこそ！</h2>
+    <p>
+        大阪には、たこ焼きやお好み焼き、串カツなど、
+        全国的にも有名な食べ物がたくさんあります。
+        大阪旅行を考えている人に向けて、
+        大阪ならではのグルメの特徴や魅力を紹介します。
+    </p>
+    <p>
+        おいしい料理を楽しみながら、
+        大阪の食文化をもっと知ってみましょう！
+    </p>
+</section>
+
+<!-- 説明ページ -->
+<section id="about">
+    <h2>大阪の食文化について</h2>
+
+    <p>
+        大阪は「天下の台所」とも呼ばれ、
+        古くから商業や食文化が発展してきた地域です。
+        小麦粉を使った粉もん料理や、
+        だしのうま味を生かした料理が親しまれています。
+    </p>
+
+    <p>
+        大阪のグルメの魅力は、味だけではありません。
+        お店の活気や食べ歩きの楽しさなど、
+        食事を通して大阪の雰囲気を感じられることも特徴です。
+    </p>
+
+    <h3>大阪グルメの特徴</h3>
+    <ul>
+        <li>手軽に楽しめる料理が多い。</li>
+        <li>ソースやだしを使った料理が有名。</li>
+        <li>食べ歩きができるお店が多い。</li>
+        <li>地域によってさまざまな食文化がある。</li>
+    </ul>
+</section>
+
+<!-- 名物グルメ -->
+<section id="food">
+    <h2>大阪の代表的なグルメ3選</h2>
+
+    <div class="food">
+
+        <div class="food-card">
+            <div class="food-icon">🐙</div>
+            <h3>たこ焼き</h3>
+            <p>
+                小麦粉を使った生地にタコなどを入れ、
+                丸い形に焼き上げた料理です。
+                外側と中の食感の違いが魅力です。
+                ソースやマヨネーズなどをかけて食べます。
+            </p>
+            <p><strong>おすすめポイント：</strong>
+            食べ歩きにもぴったりな大阪の定番グルメ！</p>
+        </div>
+
+        <div class="food-card">
+            <div class="food-icon">🥞</div>
+            <h3>お好み焼き</h3>
+            <p>
+                小麦粉の生地にキャベツや肉などの具材を混ぜ、
+                鉄板で焼いた料理です。
+                ソースやマヨネーズ、かつお節などを
+                かけて食べます。
+            </p>
+            <p><strong>おすすめポイント：</strong>
+            ボリュームがあり、さまざまな具材を楽しめる！</p>
+        </div>
+
+        <div class="food-card">
+            <div class="food-icon">🍢</div>
+            <h3>串カツ</h3>
+            <p>
+                肉や野菜、魚介類などを串に刺し、
+                衣を付けて油で揚げた料理です。
+                サクサクした食感とソースが特徴です。
+            </p>
+            <p><strong>おすすめポイント：</strong>
+            いろいろな具材を少しずつ楽しめる！</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- 図表 -->
+<section id="chart">
+    <h2>図表で見る大阪グルメ</h2>
+
+    <div class="chart">
+        <h3>図表① 料理の調理方法の比較</h3>
+
+        <div class="chart-row">
+            <div class="chart-label">たこ焼き</div>
+            <div class="bar"><span style="width:90%"></span></div>
+        </div>
+
+        <div class="chart-row">
+            <div class="chart-label">お好み焼き</div>
+            <div class="bar"><span style="width:90%"></span></div>
+        </div>
+
+        <div class="chart-row">
+            <div class="chart-label">串カツ</div>
+            <div class="bar"><span style="width:90%"></span></div>
+        </div>
+
+        <p class="chart-note">
+            ※棒の長さは調理工程の比較を示すものではなく、
+            3種類を見やすく並べたイメージです。
+        </p>
+    </div>
+
+    <div class="chart">
+        <h3>図表② 大阪グルメができるまで</h3>
+
+        <p>代表的な料理の調理方法を簡単にまとめました。</p>
+
+        <h4>たこ焼き</h4>
+        <div class="flow">
+            <div class="flow-item">生地を作る</div>
+            <div class="arrow">→</div>
+            <div class="flow-item">タコを入れる</div>
+            <div class="arrow">→</div>
+            <div class="flow-item">丸く焼く</div>
+        </div>
+
+        <h4>お好み焼き</h4>
+        <div class="flow">
+            <div class="flow-item">生地と具材を混ぜる</div>
+            <div class="arrow">→</div>
+            <div class="flow-item">鉄板で焼く</div>
+            <div class="arrow">→</div>
+            <div class="flow-item">ソースをかける</div>
+        </div>
+
+        <h4>串カツ</h4>
+        <div class="flow">
+            <div class="flow-item">具材を串に刺す</div>
+            <div class="arrow">→</div>
+            <div class="flow-item">衣を付ける</div>
+            <div class="arrow">→</div>
+            <div class="flow-item">油で揚げる</div>
+        </div>
+    </div>
+
+</section>
+
+<!-- まとめ -->
+<section>
+    <h2>まとめ</h2>
+
+    <p>
+        今回、大阪の代表的なグルメについて調べてみて、
+        たこ焼き、お好み焼き、串カツなど、
+        それぞれに違った特徴があることが分かりました。
+    </p>
+
+    <p>
+        大阪の食文化は、料理のおいしさだけでなく、
+        食べ歩きやお店の雰囲気も魅力の一つです。
+        大阪に旅行する機会があれば、
+        ぜひいろいろなグルメを食べ比べてみてください！
+    </p>
+</section>
+
+<!-- 出典・素材リスト -->
+<section id="source" class="source">
+    <h2>出典リスト</h2>
+
+    <table>
+        <tr>
+            <th>資料名</th>
+            <th>URL</th>
+        </tr>
+        <tr>
+            <td>OSAKA-INFO 大阪のおすすめグルメ</td>
+            <td>
+                <a href="https://osaka-info.jp/gourmet/osaka_cuisine/"
+                   target="_blank">
+                   公式サイト
+                </a>
+            </td>
+        </tr>
+        <tr>
+            <td>Discover Osaka 大阪について</td>
+            <td>
+                <a href="https://discover.osaka-info.jp/jp/about_osaka"
+                   target="_blank">
+                   公式サイト
+                </a>
+            </td>
+        </tr>
+        <tr>
+            <td>大阪旅行・グルメ情報</td>
+            <td>
+                <a href="https://www.his-j.com/kokunai/kansai/osaka/"
+                   target="_blank">
+                   HIS公式サイト
+                </a>
+            </td>
+        </tr>
+    </table>
+
+    <p>※各資料を参考に、文章は自分の言葉でまとめています。</p>
+
+    <h2>素材リスト</h2>
+
+    <table>
+        <tr>
+            <th>ファイル名・素材</th>
+            <th>使う場所</th>
+            <th>入手先・URL</th>
+            <th>閲覧日</th>
+            <th>ライセンス・利用条件</th>
+        </tr>
+
+        <tr>
+            <td>index.html 内の図表①</td>
+            <td>調理方法の比較</td>
+            <td>自分でHTML・CSSを作成</td>
+            <td>2026年12月24日</td>
+            <td>自作</td>
+        </tr>
+
+        <tr>
+            <td>index.html 内の図表②</td>
+            <td>調理工程の図</td>
+            <td>自分でHTML・CSSを作成</td>
+            <td>2026年12月24日</td>
+            <td>自作</td>
+        </tr>
+
+        <tr>
+            <td>絵文字（🐙🥞🍢）</td>
+            <td>料理の紹介</td>
+            <td>Unicode絵文字</td>
+            <td>2026年12月24日</td>
+            <td>Unicode規格に基づく文字</td>
+        </tr>
+    </table>
+<h2>過去の課題と共通ページ
+</h2>
+<a href="第12回課題"></a>
+<a href="https://changi0919.github.io/joho-shori-4/">第12回課題と共通ページ</a>
+</section>
+
+<footer>
+    <p>大阪グルメの魅力を紹介！</p>
+    <p>大阪のおいしい食文化を楽しもう。</p>
+</footer>
+
+</body>
+</html>
